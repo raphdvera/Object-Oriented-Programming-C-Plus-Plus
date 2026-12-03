@@ -2,11 +2,7 @@
 
 ## 1. Purpose
 
-The purpose of this project is to develop an interactive, web-based RPG battle game using object-oriented programming and AI coding agents.
-
-Additionally, the player will select a character and participate in turn-based battles against computer-controlled enemies.
-
-This project will demonstrate encapsulation, inheritance, polymorphism, abstraction, Single Responsibility Principle (SRP), and Interface Segregation Principle (ISP).
+The purpose of this project is to develop an interactive, web-based RPG battle game using object-oriented programming and AI coding agents. Additionally, the player will select a character and participate in turn-based battles against computer-controlled enemies. The project will demonstrate encapsulation, inheritance, polymorphism, abstraction, Single Responsibility Principle (SRP), and Interface Segregation Principle (ISP).
 
 ## 2. Project References
 
@@ -17,9 +13,7 @@ This project will demonstrate encapsulation, inheritance, polymorphism, abstract
 
 ## 3. Design
 
-The application will be developed using HTML, CSS, and JavaScript which will run in a web browser.
-
-HTML provides structure of application, CSS controls the appearance, and JavaScript will implement the game logic using object-oriented programming.
+The application will be developed using HTML, CSS, and JavaScript which will run in a web browser. HTML provides structure of application, CSS controls the appearance, and JavaScript will implement the game logic using object-oriented programming.
 
 ### Inputs
 
@@ -45,11 +39,7 @@ HTML provides structure of application, CSS controls the appearance, and JavaScr
 
 ### Behavior and Priorities
 
-User selects a character to perform a battle with an enemy in which they will alternate turns until either character reaches zero health.
-
-By winning a battle, it rewards user with experience points which helps the player to level up.
-
-Application will prioritize functionality, reliability, simplicity, and usability.
+User selects a character to perform a battle with an enemy in which they will alternate turns until either character reaches zero health. By winning a battle, it rewards user with experience points which helps the player to level up. Application will prioritize functionality, reliability, simplicity, and usability.
 
 ## 4. Object-Oriented Programming Principles
 
