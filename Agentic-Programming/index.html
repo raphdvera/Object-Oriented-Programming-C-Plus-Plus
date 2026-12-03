@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RPG Battle Arena</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="battle.js" defer></script>
+    <script src="arena.js" defer></script>
+</head>
+<body>
+    <main>
+        <header class="masthead">
+            <h1>RPG Battle Arena</h1>
+            <button id="restart" class="quiet" type="button" hidden>Restart</button>
+        </header>
+        <section id="selection" aria-labelledby="choose">
+            <h2 id="choose" tabindex="-1">Choose your fighter</h2>
+            <div id="roster" class="roster"></div>
+        </section>
+        <section id="arena" aria-labelledby="status" hidden>
+            <div class="battle-header">
+                <h2 id="status" aria-live="polite" tabindex="-1"></h2>
+                <p id="progress"></p>
+            </div>
+            <div class="fighters">
+                <article class="fighter">
+                    <span id="player-icon" class="crest" aria-hidden="true"></span>
+                    <h3 id="player-name"></h3>
+                    <progress id="player-health" aria-label="Player health"></progress>
+                    <p id="player-hp"></p>
+                </article>
+                <article class="fighter enemy">
+                    <span class="crest" aria-hidden="true">♜</span>
+                    <h3 id="enemy-name"></h3>
+                    <progress id="enemy-health" aria-label="Enemy health"></progress>
+                    <p id="enemy-hp"></p>
+                </article>
+            </div>
+            <div class="actions" aria-label="Battle actions" role="group">
+                <button type="button" data-action="attack">Attack</button>
+                <button type="button" data-action="defend">Defend</button>
+                <button type="button" data-action="heal">Heal</button>
+                <button type="button" id="next" hidden>Next battle</button>
+            </div>
+            <section class="journal" aria-labelledby="journal-title">
+                <h3 id="journal-title">Battle log</h3>
+                <ol id="log" role="log" aria-labelledby="journal-title"></ol>
+            </section>
+        </section>
+    </main>
+</body>
+</html>
