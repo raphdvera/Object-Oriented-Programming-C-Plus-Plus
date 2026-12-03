@@ -103,11 +103,3 @@ Application will be developed through VS Code and Codex.
 
 Evaluation and testing repeats until application satisfies project requirements.
 
-# 7. Development History
-
-- Established project purpose/reference.
-- Defined application design/requirement.
-- Identified needed inputs, outputs, and constraints.
-- Made known OOP and other principles.
-- Defined three coding agents and their responsibilities.
-- Made clear methods of execution/validation.
