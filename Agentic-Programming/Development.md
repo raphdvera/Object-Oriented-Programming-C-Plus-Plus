@@ -2,7 +2,7 @@
 
 ## 1. Purpose
 
-The purpose of this project is to develop an interactive, web-basd RPG battle game using object-oriented programming and AI coding agents.
+The purpose of this project is to develop an interactive, web-based RPG battle game using object-oriented programming and AI coding agents.
 
 Additionally, the player will select a character and participate in turn-based battles against computer-controlled enemies.
 
@@ -10,7 +10,7 @@ This project will demonstrate encapsulation, inheritance, polymorphism, abstract
 
 ## 2. Project References
 
-- Phaser: https: https://phaser.io/
+- Phaser: https://phaser.io/
 - Pokemon: https://www.pokemon.com/
 - JavaScript
 - Ideas from both the Pokemon and RPG game assignments we did in general.
@@ -90,6 +90,7 @@ Application will prioritize functionality, reliability, simplicity, and usabilit
 ## 6. Methods of Execution and Validation
 
 ### Methods of Execution
+
 1. Programmer establishes requirements.
 2. Developer Agent implements application.
 3. Evaluator Agent reviews implementation.
@@ -110,4 +111,13 @@ Application will be developed through VS Code and Codex.
 - Verifies restart functionality.
 - Checks invalid actions and runtime errors.
 
-Evaluationn and testing repeats until application satisfies project requirements.
+Evaluation and testing repeats until application satisfies project requirements.
+
+# 7. Development History
+
+- Established project purpose/reference.
+- Defined application design/requirement.
+- Identified needed inputs, outputs, and constraints.
+- Made known OOP and other principles.
+- Defined three coding agents and their responsibilities.
+- Made clear methods of execution/validation.
