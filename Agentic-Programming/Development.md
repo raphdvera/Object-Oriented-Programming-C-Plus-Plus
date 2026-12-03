@@ -91,12 +91,12 @@ Application will prioritize functionality, reliability, simplicity, and usabilit
 
 ### Methods of Execution
 
-1. Programmer establishes requirements.
-2. Developer Agent implements application.
-3. Evaluator Agent reviews implementation.
-4. Tester Agent executes and tests application.
-5. Developer Agent corrects issues.
-6. Programmer reviews and approves.
+- Programmer establishes requirements.
+- Developer Agent implements application.
+- Evaluator Agent reviews implementation.
+- Tester Agent executes and tests application.
+- Developer Agent corrects issues.
+- Programmer reviews and approves.
 
 Application will be developed through VS Code and Codex.
 
