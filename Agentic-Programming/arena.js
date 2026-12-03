@@ -9,7 +9,10 @@ class ArenaView {
     constructor() {
         this.selection = document.querySelector("#selection");
         this.arena = document.querySelector("#arena");
+        this.combat = document.querySelector("#combat");
         this.status = document.querySelector("#status");
+        this.result = document.querySelector("#result");
+        this.resultTitle = document.querySelector("#result-title");
         this.log = document.querySelector("#log");
         this.restart = document.querySelector("#restart");
         this.next = document.querySelector("#next");
@@ -41,32 +44,33 @@ class ArenaView {
                 if (!this.#battle?.allows(button.dataset.action)) return;
                 this.addMessages(this.#battle.play(button.dataset.action));
                 this.render();
-                if (this.#battle.state === "victory") this.next.focus();
                 if (this.#battle.state === "enemy") {
                     this.status.focus();
                     this.#enemyTimer = setTimeout(() => {
                         this.addMessages(this.#battle.playEnemyTurn());
                         this.render();
-                        if (this.#battle.state === "defeat") this.restart.focus();
                     }, enemyTurnDelay);
                 }
             });
         }
 
         this.next.addEventListener("click", () => {
-            const { player, progress } = this.#battle;
+            const { player, state } = this.#battle;
+            const progress = state === "victory" ? this.#battle.progress : new Progression();
             player.prepareForBattle(progress.level);
             this.start(player, progress);
         });
 
-        this.restart.addEventListener("click", () => {
+        const showMainMenu = () => {
             clearTimeout(this.#enemyTimer);
             this.#battle = undefined;
             this.arena.hidden = true;
             this.restart.hidden = true;
             this.selection.hidden = false;
             this.selection.querySelector("h2").focus();
-        });
+        };
+        this.restart.addEventListener("click", showMainMenu);
+        document.querySelector("#main-menu").addEventListener("click", showMainMenu);
     }
 
     start(player, progress) {
@@ -91,20 +95,36 @@ class ArenaView {
 
     render() {
         const { player, enemy, progress, state, turn } = this.#battle;
-        this.status.textContent = {
-            active: `Turn ${turn} · Your turn`,
-            enemy: `${enemy.name} is deciding…`,
-            victory: "Victory!",
-            defeat: "Defeat",
-        }[state];
+        const finished = state === "victory" || state === "defeat";
+        this.combat.hidden = finished;
+        this.result.hidden = !finished;
+        this.restart.hidden = finished;
+        if (finished) {
+            this.showResult(state, progress, player, enemy);
+            return;
+        }
 
+        this.status.textContent = state === "enemy"
+            ? `${enemy.name} is deciding…`
+            : `Turn ${turn} · Your turn`;
         document.querySelector("#progress").textContent = `Level ${progress.level} · ${progress.xp} XP`;
         this.renderFighter("player", player);
         this.renderFighter("enemy", enemy);
         for (const button of this.actions) {
             button.disabled = !this.#battle.allows(button.dataset.action);
         }
-        this.next.hidden = state !== "victory";
+    }
+
+    showResult(state, progress, player, enemy) {
+        const won = state === "victory";
+        this.result.dataset.outcome = state;
+        this.resultTitle.textContent = won ? "You won!" : "You lost!";
+        document.querySelector("#result-icon").textContent = won ? "♛" : "⚔";
+        document.querySelector("#result-summary").textContent = won
+            ? `+${Progression.xpPerLevel} XP · Level ${progress.level}`
+            : `${enemy.name} defeated ${player.name}.`;
+        this.next.textContent = won ? "Continue to Next Battle" : "Start New Game";
+        this.resultTitle.focus();
     }
 
     renderFighter(side, fighter) {

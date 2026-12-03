@@ -18,31 +18,41 @@
             <h2 id="choose" tabindex="-1">Choose your fighter</h2>
             <div id="roster" class="roster"></div>
         </section>
-        <section id="arena" aria-labelledby="status" hidden>
-            <div class="battle-header">
-                <h2 id="status" aria-live="polite" tabindex="-1"></h2>
-                <p id="progress"></p>
+        <section id="arena" aria-label="Battle arena" hidden>
+            <div id="combat">
+                <div class="battle-header">
+                    <h2 id="status" aria-live="polite" tabindex="-1"></h2>
+                    <p id="progress"></p>
+                </div>
+                <div class="fighters">
+                    <article class="fighter">
+                        <span id="player-icon" class="crest" aria-hidden="true"></span>
+                        <h3 id="player-name"></h3>
+                        <progress id="player-health" aria-label="Player health"></progress>
+                        <p id="player-hp"></p>
+                    </article>
+                    <article class="fighter enemy">
+                        <span class="crest" aria-hidden="true">♜</span>
+                        <h3 id="enemy-name"></h3>
+                        <progress id="enemy-health" aria-label="Enemy health"></progress>
+                        <p id="enemy-hp"></p>
+                    </article>
+                </div>
+                <div class="actions" aria-label="Battle actions" role="group">
+                    <button type="button" data-action="attack">Attack</button>
+                    <button type="button" data-action="defend">Defend</button>
+                    <button type="button" data-action="heal">Heal</button>
+                </div>
             </div>
-            <div class="fighters">
-                <article class="fighter">
-                    <span id="player-icon" class="crest" aria-hidden="true"></span>
-                    <h3 id="player-name"></h3>
-                    <progress id="player-health" aria-label="Player health"></progress>
-                    <p id="player-hp"></p>
-                </article>
-                <article class="fighter enemy">
-                    <span class="crest" aria-hidden="true">♜</span>
-                    <h3 id="enemy-name"></h3>
-                    <progress id="enemy-health" aria-label="Enemy health"></progress>
-                    <p id="enemy-hp"></p>
-                </article>
-            </div>
-            <div class="actions" aria-label="Battle actions" role="group">
-                <button type="button" data-action="attack">Attack</button>
-                <button type="button" data-action="defend">Defend</button>
-                <button type="button" data-action="heal">Heal</button>
-                <button type="button" id="next" hidden>Next battle</button>
-            </div>
+            <section id="result" class="result" aria-labelledby="result-title" hidden>
+                <span id="result-icon" class="result-icon" aria-hidden="true"></span>
+                <h2 id="result-title" tabindex="-1"></h2>
+                <p id="result-summary"></p>
+                <div class="actions">
+                    <button type="button" id="next"></button>
+                    <button type="button" id="main-menu">Back to Main Menu</button>
+                </div>
+            </section>
             <section class="journal" aria-labelledby="journal-title">
                 <h3 id="journal-title">Battle log</h3>
                 <ol id="log" role="log" aria-labelledby="journal-title"></ol>

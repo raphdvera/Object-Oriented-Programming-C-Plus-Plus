@@ -161,3 +161,49 @@ progress {
     }
     .roster .crest { grid-row: span 2; }
 }
+
+.result {
+    --result-accent: #ffd68d;
+    --result-glow: #83562b;
+    --result-edge: #332032;
+    display: grid;
+    justify-items: center;
+    gap: .85rem;
+    margin-bottom: 1rem;
+    padding: clamp(2rem, 8vw, 4rem) 1rem;
+    border: 1px solid var(--result-glow);
+    border-radius: .65rem;
+    text-align: center;
+    background:
+        radial-gradient(circle at 50% 12%, var(--result-glow), transparent 70%),
+        repeating-conic-gradient(from 9deg at 50% 12%, #ffffff0b 0deg 18deg, transparent 18deg 36deg),
+        linear-gradient(var(--result-edge), #1c161f);
+}
+
+.result[data-outcome="defeat"] {
+    --result-accent: #ffc0bf;
+    --result-glow: #703447;
+    --result-edge: #2b223b;
+}
+
+.result h2 {
+    color: var(--result-accent);
+    font-size: clamp(2.75rem, 10vw, 5rem);
+}
+
+.result-icon {
+    display: grid;
+    place-items: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    color: var(--result-accent);
+    background: #231a24;
+    font-size: 2.5rem;
+}
+
+.result .actions {
+    justify-content: center;
+    margin-bottom: 0;
+}
