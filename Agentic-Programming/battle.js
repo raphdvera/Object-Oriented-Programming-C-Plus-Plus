@@ -132,12 +132,22 @@ class Battle {
         if (!this.enemy.alive) {
             this.#state = "victory";
             messages.push(this.progress.rewardVictory());
-            return messages;
+        } else {
+            this.#state = "enemy";
         }
-
-        messages.push(this.enemy.respond(this.player, this.turn));
-        if (this.player.alive) this.#turn++;
-        else this.#state = "defeat";
         return messages;
+    }
+
+    playEnemyTurn() {
+        if (this.state !== "enemy") return [];
+
+        const message = this.enemy.respond(this.player, this.turn);
+        if (this.player.alive) {
+            this.#turn++;
+            this.#state = "active";
+        } else {
+            this.#state = "defeat";
+        }
+        return [message];
     }
 }

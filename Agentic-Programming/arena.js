@@ -1,7 +1,10 @@
 "use strict";
 
+const enemyTurnDelay = 1500;
+
 class ArenaView {
     #battle;
+    #enemyTimer;
 
     constructor() {
         this.selection = document.querySelector("#selection");
@@ -35,10 +38,18 @@ class ArenaView {
 
         for (const button of this.actions) {
             button.addEventListener("click", () => {
+                if (!this.#battle?.allows(button.dataset.action)) return;
                 this.addMessages(this.#battle.play(button.dataset.action));
                 this.render();
                 if (this.#battle.state === "victory") this.next.focus();
-                if (this.#battle.state === "defeat") this.restart.focus();
+                if (this.#battle.state === "enemy") {
+                    this.status.focus();
+                    this.#enemyTimer = setTimeout(() => {
+                        this.addMessages(this.#battle.playEnemyTurn());
+                        this.render();
+                        if (this.#battle.state === "defeat") this.restart.focus();
+                    }, enemyTurnDelay);
+                }
             });
         }
 
@@ -49,6 +60,7 @@ class ArenaView {
         });
 
         this.restart.addEventListener("click", () => {
+            clearTimeout(this.#enemyTimer);
             this.#battle = undefined;
             this.arena.hidden = true;
             this.restart.hidden = true;
@@ -80,7 +92,8 @@ class ArenaView {
     render() {
         const { player, enemy, progress, state, turn } = this.#battle;
         this.status.textContent = {
-            active: `Turn ${turn}`,
+            active: `Turn ${turn} · Your turn`,
+            enemy: `${enemy.name} is deciding…`,
             victory: "Victory!",
             defeat: "Defeat",
         }[state];

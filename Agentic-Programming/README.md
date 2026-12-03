@@ -28,6 +28,6 @@ The purpose of this project is to apply OOP concepts and SOLID principles while 
 
 Open `index.html` in a browser. The game requires no installation or build.
 
-Choose Vanguard, Arcanist, or Ranger. Each action gives the Ash Warden a turn if it survives. Attack deals damage, Defend halves the next incoming hit (rounded up), and Heal restores up to 18 HP.
+Choose Vanguard, Arcanist, or Ranger. Take your time choosing an action. If the Ash Warden survives, it responds after 1.5 seconds. Attack deals damage, Defend halves the next incoming hit (rounded up), and Heal restores up to 18 HP.
 
 A win awards 100 XP and raises your level. Choose **Next battle** to restore your health and face a stronger opponent. Each level adds 8 maximum HP and 3 attack damage. Choose **Restart** to return to character selection and start a fresh run.
