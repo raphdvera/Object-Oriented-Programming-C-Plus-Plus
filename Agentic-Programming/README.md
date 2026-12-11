@@ -60,3 +60,15 @@ A win awards 100 XP and raises your level. Choose **Continue to Next Battle** to
 ### Defeat
 
 ![Defeat](images/defeat.png)
+
+## How to Run the Application
+
+1. Download/clone GitHub repository.
+2. Open repository through Visual Studio Code.
+3. Navigate Agentic-Programming folder.
+4. Open index.html using Live Server extension.
+5. Select a character to begin the game.
+
+### How to Play
+
+Choosing to attack deals damage to the enemy, defending reduces incoming damage, healing restores your characters' health, by continuing, it advances to the next battle (may be a harder battle if you win your current one), as well as a restart to reset the game. As said above, players earn experience points by defeating enemies and they can level up as they progress through battles.
