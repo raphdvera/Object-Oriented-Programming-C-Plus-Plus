@@ -159,6 +159,38 @@ classDiagram
 - Approves changes and maintains documentation.
 - Commit and push changes to GitHub.
 
+### AI Agent Collaboration
+
+The three agents (Developer, Evaluator, Tester) are collaborated through Codex to review and improve the RPG application. The agents also communicated their findings to identify problems and improve functionality and reliability.
+
+### Developer Agent Findings
+
+The developer agent implemented corrections to issues such as battle continuation, enemy-turn timer, invalid character level andling, and protection of battle state.
+
+### Evaluator Agent Findings
+
+The evaluator agent reviewed the application of said OOP and SOLID principles. There was a remaining limitation that was identified that involved battle objects sharing character and progression data.
+
+### Agent Collaboration Workflow
+
+1. Developer agent reviews existing implementation.
+2. Evaluator agent reviews design and code.
+3. Tester agent executes functionality.
+4. Agents communicate their identified issues.
+5. Developer agent implements corrections.
+6. Tester agent verifies the implementation.
+7. I (human programmer) reviews results.
+
+### Agent Reports
+
+- [Developer Agent Report](agents/developer.md)
+- [Evaluator Agent Report](agents/evaluator.md)
+- [Tester Agent Report](agents/tester.md)
+
+### Evidence of Agent Collaboration
+
+![AI Agent Collaboration](images/agents.png)
+
 ## 6. Methods of Execution and Validation
 
 ### Methods of Execution
