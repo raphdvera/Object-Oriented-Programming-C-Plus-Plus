@@ -1,5 +1,11 @@
 "use strict";
 
+function validateBattleLevel(level) {
+    if (!Number.isSafeInteger(level) || level < 1) {
+        throw new RangeError("Level must be a positive safe integer.");
+    }
+}
+
 class Character {
     #health;
     #baseHealth;
@@ -7,6 +13,9 @@ class Character {
     #guarding = false;
 
     constructor(name, maxHealth) {
+        if (!Number.isFinite(maxHealth) || maxHealth <= 0) {
+            throw new RangeError("Maximum health must be a positive finite number.");
+        }
         this.name = name;
         this.#health = maxHealth;
         this.#baseHealth = maxHealth;
@@ -51,6 +60,7 @@ class Character {
     }
 
     prepareForBattle(level) {
+        validateBattleLevel(level);
         this.#level = level;
         this.#health = this.maxHealth;
         this.#guarding = false;
@@ -73,12 +83,15 @@ class Ranger extends Character {
 }
 
 class Warden extends Character {
+    #damage;
+
     constructor(level) {
+        validateBattleLevel(level);
         super("Ash Warden", 86 + (level - 1) * 8);
-        this.damage = 17 + (level - 1) * 2;
+        this.#damage = 17 + (level - 1) * 2;
     }
 
-    attackStyle() { return { name: "Ember Strike", damage: this.damage }; }
+    attackStyle() { return { name: "Ember Strike", damage: this.#damage }; }
 
     respond(target, turn) {
         if (turn % 5 === 0 && this.health <= this.maxHealth - 18) return this.heal();
@@ -94,7 +107,7 @@ const roster = [
 ];
 
 class Progression {
-    static xpPerLevel = 100;
+    static get xpPerLevel() { return 100; }
     #xp = 0;
 
     get xp() { return this.#xp; }
@@ -107,31 +120,54 @@ class Progression {
 }
 
 class Battle {
+    #player;
+    #enemy;
+    #progress;
     #state = "active";
     #turn = 1;
+    #continued = false;
 
     constructor(player, progress) {
-        this.player = player;
-        this.progress = progress;
-        this.enemy = new Warden(progress.level);
+        this.#player = player;
+        this.#progress = progress;
+        this.#enemy = new Warden(progress.level);
     }
 
     get state() { return this.#state; }
     get turn() { return this.#turn; }
+    get player() { return this.#fighterStatus(this.#player); }
+    get enemy() { return this.#fighterStatus(this.#enemy); }
+    get progress() {
+        return { level: this.#progress.level, xp: this.#progress.xp };
+    }
+
+    #fighterStatus({ name, health, maxHealth }) {
+        return { name, health, maxHealth };
+    }
+
+    nextBattle() {
+        if (this.#continued || (this.state !== "victory" && this.state !== "defeat")) return;
+
+        const progress = this.state === "victory" ? this.#progress : new Progression();
+        this.#player.prepareForBattle(progress.level);
+        const battle = new Battle(this.#player, progress);
+        this.#continued = true;
+        return battle;
+    }
 
     allows(action) {
-        return this.state === "active" && this.player.alive && this.enemy.alive &&
+        return this.state === "active" && this.#player.alive && this.#enemy.alive &&
             (action === "attack" || action === "defend" ||
-                (action === "heal" && this.player.health < this.player.maxHealth));
+                (action === "heal" && this.#player.health < this.#player.maxHealth));
     }
 
     play(action) {
         if (!this.allows(action)) return [];
 
-        const messages = [this.player[action](this.enemy)];
-        if (!this.enemy.alive) {
+        const messages = [this.#player[action](this.#enemy)];
+        if (!this.#enemy.alive) {
             this.#state = "victory";
-            messages.push(this.progress.rewardVictory());
+            messages.push(this.#progress.rewardVictory());
         } else {
             this.#state = "enemy";
         }
@@ -141,8 +177,13 @@ class Battle {
     playEnemyTurn() {
         if (this.state !== "enemy") return [];
 
-        const message = this.enemy.respond(this.player, this.turn);
-        if (this.player.alive) {
+        if (!this.#player.alive) {
+            this.#state = "defeat";
+            return [];
+        }
+
+        const message = this.#enemy.respond(this.#player, this.turn);
+        if (this.#player.alive) {
             this.#turn++;
             this.#state = "active";
         } else {

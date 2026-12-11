@@ -34,7 +34,7 @@ class ArenaView {
             button.append(crest, title, details);
             button.addEventListener("click", () => {
                 document.querySelector("#player-icon").textContent = fighter.icon;
-                this.start(fighter.create(), new Progression());
+                this.start(new Battle(fighter.create(), new Progression()));
             });
             rosterElement.append(button);
         }
@@ -47,6 +47,7 @@ class ArenaView {
                 if (this.#battle.state === "enemy") {
                     this.status.focus();
                     this.#enemyTimer = setTimeout(() => {
+                        this.#enemyTimer = undefined;
                         this.addMessages(this.#battle.playEnemyTurn());
                         this.render();
                     }, enemyTurnDelay);
@@ -55,14 +56,12 @@ class ArenaView {
         }
 
         this.next.addEventListener("click", () => {
-            const { player, state } = this.#battle;
-            const progress = state === "victory" ? this.#battle.progress : new Progression();
-            player.prepareForBattle(progress.level);
-            this.start(player, progress);
+            const battle = this.#battle?.nextBattle();
+            if (battle) this.start(battle);
         });
 
         const showMainMenu = () => {
-            clearTimeout(this.#enemyTimer);
+            this.cancelEnemyTurn();
             this.#battle = undefined;
             this.arena.hidden = true;
             this.restart.hidden = true;
@@ -73,8 +72,14 @@ class ArenaView {
         document.querySelector("#main-menu").addEventListener("click", showMainMenu);
     }
 
-    start(player, progress) {
-        this.#battle = new Battle(player, progress);
+    cancelEnemyTurn() {
+        clearTimeout(this.#enemyTimer);
+        this.#enemyTimer = undefined;
+    }
+
+    start(battle) {
+        this.cancelEnemyTurn();
+        this.#battle = battle;
         this.log.replaceChildren();
         this.selection.hidden = true;
         this.arena.hidden = false;
