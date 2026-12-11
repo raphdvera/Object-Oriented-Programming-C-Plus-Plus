@@ -240,3 +240,7 @@ The automated tests were excuted in a simulated environment and actual browser r
 ### Final Evaluation
 
 The collaboration between the three agents improved the functionality and reliability of the application. The agents improved checks, now passing all 19 of them. The development process demonstrates the importance of object-oriented programming, agent responsibilities, continuous evaluation, and testing.
+
+### Manual Browser Testing
+
+The application was manually tested to verify its functionality and all the features worked in addition with the conducted testing by the tester agent. Gameplay screenshots also were captured to prove the functionality and appearance of the application.
