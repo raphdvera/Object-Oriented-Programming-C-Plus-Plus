@@ -42,3 +42,21 @@ Open `index.html` in a browser. The game requires no installation or build.
 Choose Vanguard, Arcanist, or Ranger. Take your time choosing an action. If the Ash Warden survives, it responds after 1.5 seconds. Attack deals damage, Defend halves the next incoming hit (rounded up), and Heal restores up to 18 HP.
 
 A win awards 100 XP and raises your level. Choose **Continue to Next Battle** to restore your health and face a stronger opponent. Each level adds 8 maximum HP and 3 attack damage. After a loss, **Start New Game** starts a fresh run with the same fighter. **Back to Main Menu** returns to character selection after either result.
+
+## Application Screenshots
+
+### Character Selection
+
+![Character Selection](images/selection.png)
+
+### Battle in Progress
+
+![Battle](images/battle.png)
+
+### Victory
+
+![Victory](images/victory.png)
+
+### Defeat
+
+![Defeat](images/defeat.png)
