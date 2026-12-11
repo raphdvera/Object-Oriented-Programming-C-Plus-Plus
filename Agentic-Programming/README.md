@@ -8,9 +8,20 @@ The purpose of this project is to apply OOP concepts and SOLID principles while 
 
 ## AI Coding Agents
 
-- Developer Agent
-- Evaluator Agent
-- Tester Agent
+- [Developer Agent](agents/developer.md)
+- [Evaluator Agent](agents/evaluator.md)
+- [Tester Agent](agents/tester.md)
+
+### Agent Collaboration
+
+The agents identified the issues, communicated, and implemented their corrections and verified the application.
+
+![AI Agent Collaboration](images/agents.png)
+
+### Automated Testing Results
+
+Original: 10 passed, 8 failed.
+Improved: 19 passed, 0 failed.
 
 ## Technologies
 
