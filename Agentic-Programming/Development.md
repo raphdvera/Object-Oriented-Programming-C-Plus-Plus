@@ -50,6 +50,88 @@ User selects a character to perform a battle with an enemy in which they will al
 - Single Responsibility Principle (SRP): Each class and agent has a specific responsibility.
 - Interface Segregation Principle (ISP): Classes and agents depend only on operations necessary.
 
+### Class Architecture
+
+The application uses multiple classes that work together while maintaining individual responsibilities.
+
+- Character: Health, damage, healing, defense management.
+- Vanguard: Inherited from Character and works on physical attacks.
+- Arcanist: Inherited from Character and works on magical attacks.
+- Ranger: Inherited from Character and works on ranged attacks.
+- Warden: Inherited from Charcater and represents computer-controlled enemy.
+- Progression: Management of exp points and level.
+- Battle: Management of turn-based combat, valid actions, win/lose.
+- ArenaView: Manages user interface, health bars, buttons, and battle messages.
+
+### Implementation of Principles
+
+SRP applied to separate character attributes, battle mechanics, and progression/user interface responsibilites into different classes and ISP is applied to limit interactions betwen these classes to properly operate for their responsibilities. JavaScript is also used.
+
+### UML Class Diagram
+
+AI/Codex helped to create UML class diagram.
+
+```mermaid
+classDiagram
+    class Character {
+        -health
+        -baseHealth
+        -level
+        -guarding
+        +attack(target)
+        +attackStyle()
+        +takeDamage(amount)
+        +defend()
+        +heal()
+        +prepareForBattle(level)
+    }
+
+    class Vanguard {
+        +attackStyle()
+    }
+
+    class Arcanist {
+        +attackStyle()
+    }
+
+    class Ranger {
+        +attackStyle()
+    }
+
+    class Warden {
+        +attackStyle()
+        +respond(target, turn)
+    }
+
+    class Progression {
+        -xp
+        +rewardVictory()
+    }
+
+    class Battle {
+        -state
+        -turn
+        +allows(action)
+        +play(action)
+        +playEnemyTurn()
+    }
+
+    class ArenaView {
+        +start(player, progress)
+        +render()
+        +showResult()
+    }
+
+    Character <|-- Vanguard
+    Character <|-- Arcanist
+    Character <|-- Ranger
+    Character <|-- Warden
+    Battle --> Character
+    Battle --> Warden
+    Battle --> Progression
+    ArenaView --> Battle
+```
+
 ## 5. AI Coding Agents
 
 ### Developer Agent
